@@ -73,13 +73,17 @@ Then, in order to generate our syntax analyzer let's issue the following:
 
 ```bash
 ./parsegen test.gr
+test.gr: info: building analyzer...
+test.gr: info:  - action table row size: max 6, avg 2
+test.gr: info:  - goto table row size: max 7, avg 4
+test.gr: info: done: 0 shift/reduce, 0 reduce/reduce conflict(s) found
 ```
 
 As the result two files with default names `parser_defs.h` and `parser_analyzer.inl` are generated.
 If it is needed to specify the names explicitly the following should be issued:
 
 ```bash
-./parsegen test.gr -h <new-defs-file-name> -o <new-analyzer-file-name>
+./parsegen test.gr -o <new-analyzer-file-name> --header-file=<new-defs-file-name>
 ```
 
 File `parser_defs.h` contains numerical identifiers for tokens, actions, and start conditions (or
@@ -188,12 +192,13 @@ int main() {
 
 ```bash
 $ ./parsegen --help
-Usage: parsegen [options] file
-Options:
-    -o <file>           Place the output analyzer into <file>.
-    -h <file>           Place the output definitions into <file>.
-    --report <file>     Place analyzer build report into <file>.
-    --help              Display this information.
+OVERVIEW: A tool for LALR-grammar based parser generation
+USAGE: ./parsegen.exe file [-o <file>] [--header-file=<file>] [-h] [-V]
+OPTIONS:
+    -o, --outfile=<file>  Place the output analyzer into <file>.
+    --header-file=<file>  Place the output definitions into <file>.
+    -h, --help            Display this information.
+    -V, --version         Display version.
 ```
 
 ## How to Build `parsegen`
